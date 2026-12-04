@@ -1,0 +1,74 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- if page.lang == "it" -%}{%- assign pre = "/it" -%}{%- else -%}{%- assign pre = "" -%}{%- endif -%}
+{%- assign chapters = site.data.members | group_by: "chapter" -%}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <h1>{{ t.home.title }}</h1>
+      <p class="hero-sub">{{ t.full_name }}</p>
+      <p>{{ t.home.intro }}</p>
+      <p class="hero-actions">
+        <a class="btn btn-light" href="{{ pre | append: '/seminars/' | relative_url }}">{{ t.nav.seminars }}</a>
+        <a class="btn btn-ghost" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+    </div>
+    <div class="hero-logo"><img src="{{ '/assets/img/logo_ysimai.png' | relative_url }}" alt="Y-SIMAI logo" width="646" height="497"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ t.upcoming }}</h2>
+      <p><a href="{{ pre | append: '/seminars/' | relative_url }}">{{ t.all_seminars }}</a> &middot; <a href="{{ pre | append: '/events/' | relative_url }}">{{ t.all_events }}</a></p>
+    </div>
+    {%- assign all_items = site.seminars | concat: site.events -%}
+    {% include item-lists.html items=all_items limit=3 %}
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <h2>{{ t.home.about_title }}</h2>
+    <p>{{ t.home.about_intro }}</p>
+    <ul class="goals">
+      {%- for g in t.home.goals %}
+      <li>{{ g }}</li>
+      {%- endfor %}
+    </ul>
+    <p><a href="https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/">{{ t.home.announcement }}</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ t.nav.working_groups }}</h2>
+      <p><a href="{{ pre | append: '/working-groups/' | relative_url }}">{{ t.all_groups }}</a></p>
+    </div>
+    <div class="grid">
+      {%- for g in site.data.working_groups %}
+      <div class="card">
+        <h3>{{ g.name[page.lang] }}</h3>
+        <p class="muted">{{ g.role[page.lang] }}</p>
+        <p><strong>{{ t.coordinators }}:</strong> {{ g.coordinators | join: ", " }}</p>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ t.nav.people }}</h2>
+      <p><a href="{{ pre | append: '/people/' | relative_url }}">{{ t.all_people }}</a></p>
+    </div>
+    <p class="muted">{{ t.home.people_lead | replace: "%n", site.data.members.size | replace: "%c", chapters.size }}</p>
+    <div class="people-grid">
+      {%- for m in site.data.members %}
+      <div class="person">{% include avatar.html member=m %}<span class="person-name">{{ m.name }}</span><span class="muted">{{ m.chapter }}</span></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

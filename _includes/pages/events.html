@@ -1,0 +1,15 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ t.events.title }}</h1>
+    <p>{{ t.events.intro }}</p>
+    <p>{{ t.events.propose }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {% include subscribe.html %}
+    <h2 class="list-title">{{ t.upcoming }}</h2>
+    {% include item-lists.html items=site.events %}
+  </div>
+</section>

@@ -1,0 +1,95 @@
+# Committee members, shown on the People page and on the home page.
+# Groups on the People page follow `chapter` (the SIAM Student Chapter city).
+# Fields:
+#   name         full name (required)
+#   chapter      SIAM Student Chapter city (required)
+#   affiliation  university or institute
+#   photo        file name in assets/people/ (square works best); leave "" to show initials
+#   photo_credit photographer, if the photo needs a credit
+#   website      personal page, optional
+# No personal e-mail addresses: the only public contact is y-simai@simai.eu.
+
+- name: Giordano Vitale
+  chapter: Genova
+  affiliation: Università di Genova
+  photo: giordano-vitale.jpg
+  website: ""
+
+- name: Davide Carrara
+  chapter: Milano
+  affiliation: Politecnico di Milano
+  photo: davide-carrara.jpg
+  website: ""
+
+- name: Luca Pellegrini
+  chapter: Milano
+  affiliation: Politecnico di Milano
+  photo: luca-pellegrini.jpg
+  website: ""
+
+- name: Erika Temellini
+  chapter: Milano
+  affiliation: Politecnico di Milano
+  photo: ""
+  website: ""
+
+- name: Giovanni Ziarelli
+  chapter: Milano
+  affiliation: Politecnico di Milano
+  photo: giovanni-ziarelli.jpg
+  website: ""
+
+- name: Ivan Bioli
+  chapter: Pavia
+  affiliation: Università di Pavia
+  photo: ivan-bioli.jpg
+  photo_credit: Francesco Cecchi
+  website: "https://ivanbioli.github.io"
+
+- name: Luigi Greco
+  chapter: Pavia
+  affiliation: Università di Pavia
+  photo: luigi-greco.jpg
+  website: ""
+
+- name: Gennaro Calandriello
+  chapter: Pisa
+  affiliation: Scuola Superiore Sant'Anna
+  photo: gennaro-calandriello.jpg
+  website: ""
+
+- name: Niccolò Picchiarelli
+  chapter: Pisa
+  affiliation: Scuola Superiore Sant'Anna
+  photo: niccolo-picchiarelli.jpg
+  website: ""
+
+- name: Samira Iscaro
+  chapter: Salerno
+  affiliation: Università di Salerno
+  photo: samira-iscaro.jpg
+  website: ""
+
+- name: Ida Santaniello
+  chapter: Salerno
+  affiliation: Università di Salerno
+  photo: ida-santaniello.jpg
+  website: ""
+
+- name: Carmine Valentino
+  chapter: Salerno
+  affiliation: Università di Salerno
+  photo: carmine-valentino.png
+  website: ""
+
+- name: Anna Ivagnes
+  chapter: Trieste
+  affiliation: SISSA
+  photo: anna-ivagnes.png
+  website: ""
+
+- name: Lorenzo Tomada
+  chapter: Trieste
+  affiliation: SISSA
+  photo: lorenzo-tomada.jpg
+  website: ""

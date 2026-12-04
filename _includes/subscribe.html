@@ -1,0 +1,13 @@
+{%- comment -%} Box to subscribe to the calendar feed of all seminars and events. {%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- capture sub_webcal -%}{{ site.url | replace: "https://", "webcal://" }}{{ site.baseurl }}/calendar.ics{%- endcapture -%}
+<div class="subscribe">
+  <div>
+    <strong>{{ t.subscribe }}</strong>
+    <p class="muted">{{ t.subscribe_hint }}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-small" href="https://calendar.google.com/calendar/render?cid={{ sub_webcal | url_encode }}" target="_blank" rel="noopener">{{ t.subscribe_google }}</a>
+    <a class="btn btn-small" href="{{ sub_webcal }}">{{ t.subscribe_other }}</a>
+  </div>
+</div>

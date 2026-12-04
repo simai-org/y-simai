@@ -1,0 +1,37 @@
+# Site settings. After changing this file, the site is rebuilt on the next push.
+title: Y-SIMAI
+url: "https://simai-org.github.io"
+baseurl: "/y-simai"
+email: y-simai@simai.eu
+repo: "https://github.com/simai-org/y-simai"
+timezone: Europe/Rome
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Show items with a date in the future (Jekyll hides them by default).
+future: true
+
+# One Markdown file per seminar or event; they are listed on the Seminars and
+# Events pages and in calendar.ics. They have no page of their own.
+collections:
+  seminars:
+    output: false
+  events:
+    output: false
+
+defaults:
+  - scope: { path: "" }
+    values: { lang: en }
+  - scope: { path: "it" }
+    values: { lang: it }
+
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - templates/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

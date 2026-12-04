@@ -1,0 +1,56 @@
+{%- comment -%}
+  One seminar or event as a card. include.item: the document.
+  Buttons with class "when-upcoming" are hidden once the item is in the past.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign i = include.item -%}
+{%- include cal-vars.html item=i -%}
+{%- assign i_title = i.title -%}{%- assign i_summary = i.summary -%}{%- assign i_dlabel = i.deadline_label -%}
+{%- if page.lang == "it" -%}
+  {%- assign i_title = i.title_it | default: i.title -%}
+  {%- assign i_summary = i.summary_it | default: i.summary -%}
+  {%- assign i_dlabel = i.deadline_label_it | default: i.deadline_label -%}
+{%- endif -%}
+{%- assign i_cat = i.category | default: "seminar" -%}
+{%- if i.collection == "seminars" -%}{%- assign i_loc = i.location | default: t.online -%}{%- else -%}{%- assign i_loc = i.location -%}{%- endif -%}
+{%- capture i_details -%}
+{%- if i.speaker -%}{{ t.speaker }}: {{ i.speaker }}{% if i.affiliation %} ({{ i.affiliation }}){% endif %}
+{% endif -%}
+{%- if i.join -%}{{ t.join }}: {{ i.join }}
+{% endif -%}
+{{ cv_url }}
+{%- endcapture -%}
+{%- capture i_where -%}{% if i.join %}{{ i.join }}{% else %}{{ i_loc }}{% endif %}{%- endcapture -%}
+{%- capture i_gcal -%}https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ i_title | url_encode }}&amp;dates={{ cv_start }}/{{ cv_end }}{% if cv_timed %}&amp;ctz=Europe/Rome{% endif %}&amp;details={{ i_details | url_encode }}&amp;location={{ i_where | url_encode }}{%- endcapture -%}
+{%- capture i_ics -%}{% include ics-head.txt %}{% include ics-event.html item=i %}END:VCALENDAR{%- endcapture -%}
+<article class="item" id="{{ cv_anchor }}" data-last="{{ cv_last }}">
+  <div class="item-top">
+    <span class="tag">{{ t.categories[i_cat] | default: i_cat }}</span>
+    <span class="item-date">{% if cv_timed %}{% include date-text.html d=i.date e=i.end_date weekday=true %}, {{ cv_stime }}&ndash;{{ cv_etime }} ({{ t.italian_time }}){% else %}{% include date-text.html d=i.date e=i.end_date %}{% endif %}</span>
+  </div>
+  <h3>{{ i_title }}</h3>
+  {%- if i.speaker %}
+  <p class="speaker"><strong>{{ i.speaker }}</strong>{% if i.affiliation %}, {{ i.affiliation }}{% endif %}</p>
+  {%- endif %}
+  {%- if i_loc or i.gda %}
+  <p class="meta">{{ i_loc }}{% if i_loc and i.gda %} &middot; {% endif %}{% if i.gda %}{{ i.gda }}{% endif %}</p>
+  {%- endif %}
+  {%- if i_summary %}
+  <p>{% if include.short %}{{ i_summary | truncatewords: 30 }}{% else %}{{ i_summary }}{% endif %}</p>
+  {%- endif %}
+  {%- if i.deadline %}
+  <p class="deadline when-upcoming"><strong>{{ i_dlabel | default: t.deadline }}</strong>: {% include date-text.html d=i.deadline %}</p>
+  {%- endif %}
+  {%- assign i_abs = i.content | strip_html | strip -%}
+  {%- if i.collection == "seminars" and i_abs != "" %}
+  <details><summary>{{ t.abstract }}</summary><div class="abstract">{{ i.content }}</div></details>
+  {%- endif %}
+  <div class="actions">
+    {%- if i.join %}<a class="btn btn-primary when-upcoming" href="{{ i.join }}" target="_blank" rel="noopener">{{ t.join }}</a>{% endif %}
+    <a class="btn btn-small when-upcoming" href="{{ i_gcal }}" target="_blank" rel="noopener">+ {{ t.add_google }}</a>
+    <a class="btn btn-small when-upcoming" href="data:text/calendar;charset=utf-8,{{ i_ics | url_encode | replace: '+', '%20' }}" download="y-simai-{{ cv_anchor }}.ics">+ {{ t.add_ics }}</a>
+    {%- if i.info and i.info contains "://" %}<a class="btn btn-small" href="{{ i.info }}" target="_blank" rel="noopener">{{ t.more_info }}</a>{% endif %}
+    {%- if i.slides and i.slides != "" %}<a class="btn btn-small" href="{{ i.slides }}" target="_blank" rel="noopener">{{ t.slides }}</a>{% endif %}
+    {%- if i.recording and i.recording != "" %}<a class="btn btn-small" href="{{ i.recording }}" target="_blank" rel="noopener">{{ t.recording }}</a>{% endif %}
+  </div>
+</article>

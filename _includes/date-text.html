@@ -1,0 +1,21 @@
+{%- comment -%}
+  Writes a date or a date range in the page language.
+  include.d: first day; include.e: last day (optional); include.weekday: true to add the weekday.
+{%- endcomment -%}
+{%- assign dt_t = site.data.i18n[page.lang] -%}
+{%- assign dt_d = include.d -%}
+{%- assign dt_e = include.e -%}
+{%- assign dt_m1 = dt_d | date: "%-m" | minus: 1 -%}
+{%- assign dt_y1 = dt_d | date: "%Y" -%}
+{%- if dt_e -%}
+  {%- assign dt_m2 = dt_e | date: "%-m" | minus: 1 -%}
+  {%- assign dt_y2 = dt_e | date: "%Y" -%}
+  {%- if dt_y1 == dt_y2 and dt_m1 == dt_m2 -%}
+    {{ dt_d | date: "%-d" }}&ndash;{{ dt_e | date: "%-d" }} {{ dt_t.months[dt_m2] }} {{ dt_y2 }}
+  {%- else -%}
+    {{ dt_d | date: "%-d" }} {{ dt_t.months[dt_m1] }}{% if dt_y1 != dt_y2 %} {{ dt_y1 }}{% endif %} &ndash; {{ dt_e | date: "%-d" }} {{ dt_t.months[dt_m2] }} {{ dt_y2 }}
+  {%- endif -%}
+{%- else -%}
+  {%- if include.weekday -%}{%- assign dt_w = dt_d | date: "%w" | plus: 0 -%}{{ dt_t.weekdays[dt_w] }} {% endif -%}
+  {{ dt_d | date: "%-d" }} {{ dt_t.months[dt_m1] }} {{ dt_y1 }}
+{%- endif -%}

@@ -1,0 +1,178 @@
+# Every fixed text of the site, in English (en) and Italian (it).
+# To change a sentence, change it in both languages.
+# Texts are factual and taken from the SIMAI announcement of Y-SIMAI:
+# https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/
+
+en:
+  lang_name: English
+  other_lang_label: Italiano
+  nav:
+    home: Home
+    seminars: Seminars
+    events: Events
+    people: People
+    working_groups: Working groups
+    contact: Contact
+  menu: Menu
+  full_name: Commissione SIMAI Giovani
+  footer_sub: Young researchers' committee of SIMAI
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  weekdays: [Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday]
+  italian_time: Italian time
+  upcoming: Upcoming
+  past: Past
+  all_seminars: All seminars
+  all_events: All events
+  all_people: All people
+  all_groups: All working groups
+  nothing_upcoming: Nothing scheduled yet.
+  nothing_past: Nothing yet.
+  online: Online
+  speaker: Speaker
+  abstract: Abstract
+  deadline: Deadline
+  join: Join online
+  more_info: More information
+  slides: Slides
+  recording: Recording
+  add_google: Google Calendar
+  add_ics: Outlook / Apple (.ics)
+  subscribe: Subscribe to the calendar
+  subscribe_google: Google Calendar
+  subscribe_other: Other calendar apps (webcal)
+  subscribe_hint: "Adds every Y-SIMAI seminar and event to your calendar; new ones appear automatically."
+  coordinators: Coordinators
+  members: Members
+  photo: Photo
+  categories:
+    seminar: Seminar
+    meeting: Meeting
+    conference: Conference
+    workshop: Workshop
+    school: School
+    social: Social event
+    career: Careers
+  home:
+    title: Y-SIMAI
+    intro: "Y-SIMAI (Commissione SIMAI Giovani) is the young researchers' committee of SIMAI, the Italian Society for Applied and Industrial Mathematics. SIMAI established it in January 2026, on the model of the SIAM Student Chapters, to involve students, PhD students and young researchers in its scientific and institutional activities."
+    about_title: What Y-SIMAI does
+    about_intro: "Each Italian SIAM Student Chapter designates its representatives on the committee. The committee works with the SIMAI Board, proposing initiatives and contributing to training, scientific and outreach activities. Its aims, as set out by SIMAI:"
+    goals:
+      - "a structured channel for young members to take part in the scientific and institutional activities of SIMAI;"
+      - "initiatives proposed by young researchers, such as workshops, minisymposia and thematic sessions at SIMAI congresses and events;"
+      - "local and thematic groups, following the model of the SIAM Student Chapters;"
+      - "dialogue between young researchers, the senior community and industry."
+    announcement: Read the SIMAI announcement
+    people_lead: "%n members from %c SIAM Student Chapters."
+  seminars:
+    title: Seminars
+    intro: "Monthly online seminars given by young researchers. Each month the speaker is chosen together with one of the SIMAI activity groups (GdA), in rotation. The series starts in February 2027."
+    gda_link: SIMAI activity groups
+    propose: "To propose a speaker, write to"
+  events:
+    title: Events
+    intro: "Meetings, special sessions and other events organised by Y-SIMAI or with its participation."
+    propose: "To propose an event, write to"
+  people:
+    title: People
+    intro: "The committee members, grouped by SIAM Student Chapter."
+  groups:
+    title: Working groups
+    intro: "The committee splits its work into five working groups."
+  contact:
+    title: Contact
+    email_text: "For reports, proposals or ideas, write to"
+    simai_title: SIMAI
+    simai_site: SIMAI website
+    simai_announcement: Announcement of Y-SIMAI on the SIMAI website
+    simai_gda: SIMAI activity groups (GdA)
+    social_title: SIMAI on social media
+    source_title: This website
+    source_text: "The source of this website is on GitHub. Corrections and additions are welcome."
+
+it:
+  lang_name: Italiano
+  other_lang_label: English
+  nav:
+    home: Home
+    seminars: Seminari
+    events: Eventi
+    people: Persone
+    working_groups: Gruppi di lavoro
+    contact: Contatti
+  menu: Menu
+  full_name: Commissione SIMAI Giovani
+  footer_sub: Commissione giovani della SIMAI
+  months: [gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre]
+  weekdays: [domenica, lunedì, martedì, mercoledì, giovedì, venerdì, sabato]
+  italian_time: ora italiana
+  upcoming: In programma
+  past: Passati
+  all_seminars: Tutti i seminari
+  all_events: Tutti gli eventi
+  all_people: Tutte le persone
+  all_groups: Tutti i gruppi di lavoro
+  nothing_upcoming: Ancora nulla in programma.
+  nothing_past: Ancora nulla.
+  online: Online
+  speaker: Relatore
+  abstract: Abstract
+  deadline: Scadenza
+  join: Collegati
+  more_info: Maggiori informazioni
+  slides: Slide
+  recording: Registrazione
+  add_google: Google Calendar
+  add_ics: Outlook / Apple (.ics)
+  subscribe: Iscriviti al calendario
+  subscribe_google: Google Calendar
+  subscribe_other: Altre app di calendario (webcal)
+  subscribe_hint: "Aggiunge al tuo calendario tutti i seminari e gli eventi Y-SIMAI; quelli nuovi compaiono da soli."
+  coordinators: Coordinatori
+  members: Membri
+  photo: Foto
+  categories:
+    seminar: Seminario
+    meeting: Incontro
+    conference: Congresso
+    workshop: Workshop
+    school: Scuola
+    social: Evento sociale
+    career: Carriere
+  home:
+    title: Y-SIMAI
+    intro: "Y-SIMAI (Commissione SIMAI Giovani) è la commissione giovani della SIMAI, la Società Italiana di Matematica Applicata e Industriale. La SIMAI l'ha istituita nel gennaio 2026, sul modello dei SIAM Student Chapters, per coinvolgere studenti, dottorandi e giovani ricercatori nelle sue attività scientifiche e istituzionali."
+    about_title: Cosa fa Y-SIMAI
+    about_intro: "Ogni SIAM Student Chapter italiano designa i propri rappresentanti nella commissione. La commissione lavora con il Direttivo SIMAI, proponendo iniziative e contribuendo alle attività formative, scientifiche e di divulgazione. I suoi obiettivi, come indicati dalla SIMAI:"
+    goals:
+      - "un canale strutturato per la partecipazione dei giovani alle attività scientifiche e istituzionali della SIMAI;"
+      - "iniziative proposte dai giovani, come workshop, minisimposi e sessioni tematiche nei congressi e negli eventi SIMAI;"
+      - "gruppi locali e tematici, sul modello dei SIAM Student Chapters;"
+      - "il dialogo tra giovani ricercatori, comunità senior e imprese."
+    announcement: Leggi il comunicato SIMAI
+    people_lead: "%n membri da %c SIAM Student Chapters."
+  seminars:
+    title: Seminari
+    intro: "Seminari online mensili tenuti da giovani ricercatori. Ogni mese il relatore viene scelto insieme a uno dei Gruppi di Attività (GdA) della SIMAI, a rotazione. La serie inizia a febbraio 2027."
+    gda_link: Gruppi di Attività SIMAI
+    propose: "Per proporre un relatore, scrivi a"
+  events:
+    title: Eventi
+    intro: "Incontri, sessioni speciali e altri eventi organizzati da Y-SIMAI o con la sua partecipazione."
+    propose: "Per proporre un evento, scrivi a"
+  people:
+    title: Persone
+    intro: "I membri della commissione, raggruppati per SIAM Student Chapter."
+  groups:
+    title: Gruppi di lavoro
+    intro: "La commissione divide il proprio lavoro in cinque gruppi di lavoro."
+  contact:
+    title: Contatti
+    email_text: "Per segnalazioni, proposte o idee, scrivi a"
+    simai_title: SIMAI
+    simai_site: Sito della SIMAI
+    simai_announcement: Comunicato di istituzione di Y-SIMAI sul sito SIMAI
+    simai_gda: Gruppi di Attività (GdA) della SIMAI
+    social_title: SIMAI sui social
+    source_title: Questo sito
+    source_text: "Il codice di questo sito è su GitHub. Correzioni e aggiunte sono benvenute."

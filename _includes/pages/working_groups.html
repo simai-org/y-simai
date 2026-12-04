@@ -1,0 +1,31 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ t.groups.title }}</h1>
+    <p>{{ t.groups.intro }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid grid-2">
+    {%- for g in site.data.working_groups %}
+    <div class="card" id="{{ g.id }}">
+      <h3>{{ g.name[page.lang] }}</h3>
+      <p class="muted">{{ g.role[page.lang] }}</p>
+      <p class="wg-label">{{ t.coordinators }}</p>
+      <div class="chips">
+        {%- for n in g.coordinators %}{% assign m = site.data.members | where: "name", n | first %}
+        <span class="chip">{% if m %}{% include avatar.html member=m small=true %}{% endif %}{{ n }}</span>
+        {%- endfor %}
+      </div>
+      {%- if g.members.size > 0 %}
+      <p class="wg-label">{{ t.members }}</p>
+      <div class="chips">
+        {%- for n in g.members %}{% assign m = site.data.members | where: "name", n | first %}
+        <span class="chip">{% if m %}{% include avatar.html member=m small=true %}{% endif %}{{ n }}</span>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+    {%- endfor %}
+  </div>
+</section>

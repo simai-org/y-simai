@@ -1,0 +1,8 @@
+{%- comment -%} Photo of a member (include.member), or initials if there is no photo. {%- endcomment -%}
+{%- assign av = include.member -%}
+{%- if av.photo and av.photo != "" -%}
+<img class="avatar{% if include.small %} avatar-sm{% endif %}" src="{{ '/assets/people/' | append: av.photo | relative_url }}" alt="{{ av.name }}" loading="lazy"{% if av.photo_credit %} title="{{ site.data.i18n[page.lang].photo }}: {{ av.photo_credit }}"{% endif %}>
+{%- else -%}
+{%- assign av_parts = av.name | split: " " -%}
+<span class="avatar avatar-initials{% if include.small %} avatar-sm{% endif %}" aria-hidden="true">{% for p in av_parts limit: 2 %}{{ p | slice: 0 }}{% endfor %}</span>
+{%- endif -%}

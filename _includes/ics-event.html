@@ -1,0 +1,23 @@
+{%- comment -%} One VEVENT for include.item (iCalendar format). {%- endcomment -%}
+{%- include cal-vars.html item=include.item -%}
+{%- assign e = include.item -%}
+{%- capture e_desc -%}{% if e.speaker %}Speaker: {{ e.speaker }}{% if e.affiliation %} ({{ e.affiliation }}){% endif %}~NL~{% endif %}{% if e.join %}Join: {{ e.join }}~NL~{% endif %}{{ cv_url }}{%- endcapture -%}
+{%- capture e_where -%}{% if e.join %}{{ e.join }}{% elsif e.location %}{{ e.location }}{% elsif e.collection == "seminars" %}Online{% endif %}{%- endcapture -%}
+{%- capture e_summary -%}{% if e.collection == "seminars" %}Y-SIMAI seminar: {% if e.speaker %}{{ e.speaker }}, {% endif %}{% endif %}{{ e.title }}{%- endcapture -%}
+BEGIN:VEVENT
+UID:{{ cv_anchor }}@simai-org.github.io
+DTSTAMP:{{ site.time | date: "%Y%m%dT%H%M%SZ" }}
+{% if cv_timed -%}
+DTSTART;TZID=Europe/Rome:{{ cv_start }}
+DTEND;TZID=Europe/Rome:{{ cv_end }}
+{%- else -%}
+DTSTART;VALUE=DATE:{{ cv_start }}
+DTEND;VALUE=DATE:{{ cv_end }}
+{%- endif %}
+SUMMARY:{{ e_summary | strip_newlines | replace: '\', '\\' | replace: ';', '\;' | replace: ',', '\,' }}
+{% if e_where != "" -%}
+LOCATION:{{ e_where | strip_newlines | replace: '\', '\\' | replace: ';', '\;' | replace: ',', '\,' }}
+{% endif -%}
+DESCRIPTION:{{ e_desc | strip_newlines | replace: '\', '\\' | replace: ';', '\;' | replace: ',', '\,' | replace: '~NL~', '\n' }}
+URL:{{ cv_url }}
+END:VEVENT

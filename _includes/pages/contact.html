@@ -1,0 +1,33 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ t.contact.title }}</h1>
+    <p>{{ t.contact.email_text }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid grid-3">
+    <div class="card">
+      <h3>{{ t.contact.simai_title }}</h3>
+      <ul class="plain">
+        <li><a href="https://www.simai.eu/">{{ t.contact.simai_site }}</a></li>
+        <li><a href="https://www.simai.eu/simai-istituisce-la-commissione-simai-giovani-y-simai/">{{ t.contact.simai_announcement }}</a></li>
+        <li><a href="https://www.simai.eu/gruppi-di-attivita/">{{ t.contact.simai_gda }}</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>{{ t.contact.social_title }}</h3>
+      <ul class="plain">
+        <li><a href="https://www.linkedin.com/company/simai-math">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/simai_math/">Instagram</a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61583207957643">Facebook</a></li>
+        <li><a href="https://x.com/simai2018">X</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>{{ t.contact.source_title }}</h3>
+      <p class="muted">{{ t.contact.source_text }}</p>
+      <p><a href="{{ site.repo }}">{{ site.repo | remove: "https://" }}</a></p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+# Working groups, shown on the Working groups page and on the home page.
+# Names must match `name` in members.yml exactly (photos are looked up from there).
+# Text fields have an English (en) and an Italian (it) version.
+
+- id: communication
+  name:
+    en: Communication
+    it: Comunicazione
+  role:
+    en: Works within the SIMAI communication task force, recruits new members for it and follows the M-SIMAI initiatives (MaddMaths!).
+    it: Lavora nella task force comunicazione della SIMAI, recluta nuovi membri per la task force e segue le iniziative M-SIMAI (MaddMaths!).
+  coordinators:
+    - Carmine Valentino
+    - Ida Santaniello
+  members:
+    - Anna Ivagnes
+    - Ivan Bioli
+    - Lorenzo Tomada
+    - Samira Iscaro
+    - Giordano Vitale
+
+- id: seminars
+  name:
+    en: Seminars and minisymposia
+    it: Seminari e minisimposi
+  role:
+    en: Organises and coordinates the online seminars and the minisymposia organised by Y-SIMAI.
+    it: Organizza e coordina i seminari online e i minisimposi organizzati da Y-SIMAI.
+  coordinators:
+    - Giovanni Ziarelli
+    - Erika Temellini
+  members:
+    - Davide Carrara
+    - Luigi Greco
+
+- id: relations
+  name:
+    en: Institutional relations
+    it: Relazioni istituzionali
+  role:
+    en: Coordinates relations with associated organisations, such as the SIAM Student Chapters, Y-GIMC and the ECCOMAS Young Investigators.
+    it: Coordina le relazioni con le realtà associate, come i SIAM Student Chapters, Y-GIMC e gli ECCOMAS Young Investigators.
+  coordinators:
+    - Luigi Greco
+    - Lorenzo Tomada
+  members:
+    - Samira Iscaro
+    - Gennaro Calandriello
+    - Giordano Vitale
+    - Luca Pellegrini
+
+- id: careers
+  name:
+    en: Careers and industry
+    it: Carriere e industria
+  role:
+    en: Organises career days and job fairs, handles relations with companies and organises social events.
+    it: Organizza career day e job fair, cura le relazioni con le imprese e organizza eventi sociali.
+  coordinators:
+    - Niccolò Picchiarelli
+    - Ivan Bioli
+  members:
+    - Ida Santaniello
+    - Carmine Valentino
+    - Erika Temellini
+
+- id: website
+  name:
+    en: Website
+    it: Sito web
+  role:
+    en: Keeps this website up to date with new events and activities.
+    it: Aggiorna questo sito con i nuovi eventi e le attività.
+  coordinators:
+    - Anna Ivagnes
+    - Giovanni Ziarelli
+  members: []

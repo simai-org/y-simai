@@ -1,0 +1,30 @@
+{%- comment -%}
+  Upcoming and past lists for include.items (seminars, events or both).
+  include.limit: show only the first N upcoming items and no past list (home page).
+  The split is done at build time (the site is rebuilt every night) and checked
+  again in the browser by assets/js/site.js, so an item moves to "Past" the day
+  after it ends even if a rebuild is missed.
+{%- endcomment -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign today = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign sorted = include.items | sort: "date" -%}
+{%- assign n_up = 0 -%}{%- assign n_past = 0 -%}
+<div class="list list-upcoming{% if include.limit %} list-limited{% endif %}" data-limit="{{ include.limit }}">
+{%- for it in sorted -%}
+  {%- include cal-vars.html item=it -%}
+  {%- assign last = cv_last | plus: 0 -%}
+  {%- if last >= today -%}{%- assign n_up = n_up | plus: 1 -%}{%- include item.html item=it short=include.limit -%}{%- endif -%}
+{%- endfor -%}
+</div>
+<p class="empty"{% if n_up > 0 %} hidden{% endif %}>{{ t.nothing_upcoming }}</p>
+{%- unless include.limit %}
+<h2 class="list-title">{{ t.past }}</h2>
+<div class="list list-past">
+{%- for it in sorted reversed -%}
+  {%- include cal-vars.html item=it -%}
+  {%- assign last = cv_last | plus: 0 -%}
+  {%- if last < today -%}{%- assign n_past = n_past | plus: 1 -%}{%- include item.html item=it -%}{%- endif -%}
+{%- endfor -%}
+</div>
+<p class="empty"{% if n_past > 0 %} hidden{% endif %}>{{ t.nothing_past }}</p>
+{%- endunless %}

@@ -1,0 +1,15 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ t.seminars.title }}</h1>
+    <p>{{ t.seminars.intro }} <a href="https://www.simai.eu/gruppi-di-attivita/">{{ t.seminars.gda_link }}</a>.</p>
+    <p>{{ t.seminars.propose }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    {% include subscribe.html %}
+    <h2 class="list-title">{{ t.upcoming }}</h2>
+    {% include item-lists.html items=site.seminars %}
+  </div>
+</section>

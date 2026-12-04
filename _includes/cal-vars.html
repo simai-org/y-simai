@@ -1,0 +1,50 @@
+{%- comment -%}
+  Computes the calendar values of one seminar or event (include.item):
+  cv_day / cv_last  first and last day, YYYYMMDD
+  cv_timed          true if the item has a start time
+  cv_start / cv_end start and end in calendar format (YYYYMMDDTHHMMSS, Italian time,
+                    or YYYYMMDD for all-day items, end exclusive)
+  cv_stime / cv_etime  start and end time as HH:MM, for display
+  cv_anchor         id of the item on its list page
+  cv_url            full URL of the item on the English list page
+  Times may be written "16:00" or 16:00 (YAML reads the latter as minutes).
+{%- endcomment -%}
+{%- assign cv_it = include.item -%}
+{%- assign cv_anchor = cv_it.relative_path | split: "/" | last | remove: ".md" | remove: ".markdown" -%}
+{%- capture cv_url -%}{{ site.url }}{{ site.baseurl }}/{{ cv_it.collection }}/#{{ cv_anchor }}{%- endcapture -%}
+{%- assign cv_day = cv_it.date | date: "%Y%m%d" -%}
+{%- if cv_it.end_date -%}{%- assign cv_last = cv_it.end_date | date: "%Y%m%d" -%}{%- else -%}{%- assign cv_last = cv_day -%}{%- endif -%}
+{%- assign cv_timed = false -%}
+{%- if cv_it.time -%}
+  {%- assign cv_timed = true -%}
+  {%- assign cv_t = cv_it.time | append: "" -%}
+  {%- if cv_t contains ":" -%}
+    {%- assign cv_p = cv_t | split: ":" -%}
+    {%- assign cv_smin = cv_p[0] | plus: 0 | times: 60 | plus: cv_p[1] | round -%}
+  {%- else -%}
+    {%- assign cv_smin = cv_t | plus: 0 | round -%}
+  {%- endif -%}
+  {%- if cv_it.end_time -%}
+    {%- assign cv_t = cv_it.end_time | append: "" -%}
+    {%- if cv_t contains ":" -%}
+      {%- assign cv_p = cv_t | split: ":" -%}
+      {%- assign cv_emin = cv_p[0] | plus: 0 | times: 60 | plus: cv_p[1] | round -%}
+    {%- else -%}
+      {%- assign cv_emin = cv_t | plus: 0 | round -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign cv_dur = cv_it.duration | default: 60 -%}
+    {%- assign cv_emin = cv_smin | plus: cv_dur | round -%}
+  {%- endif -%}
+  {%- assign cv_h = cv_smin | divided_by: 60 -%}{%- assign cv_m = cv_smin | modulo: 60 -%}
+  {%- capture cv_stime -%}{%- if cv_h < 10 -%}0{%- endif -%}{{ cv_h }}:{%- if cv_m < 10 -%}0{%- endif -%}{{ cv_m }}{%- endcapture -%}
+  {%- assign cv_h = cv_emin | divided_by: 60 -%}{%- assign cv_m = cv_emin | modulo: 60 -%}
+  {%- capture cv_etime -%}{%- if cv_h < 10 -%}0{%- endif -%}{{ cv_h }}:{%- if cv_m < 10 -%}0{%- endif -%}{{ cv_m }}{%- endcapture -%}
+  {%- capture cv_start -%}{{ cv_day }}T{{ cv_stime | remove: ":" }}00{%- endcapture -%}
+  {%- capture cv_end -%}{{ cv_last }}T{{ cv_etime | remove: ":" }}00{%- endcapture -%}
+{%- else -%}
+  {%- assign cv_start = cv_day -%}
+  {%- assign cv_lastdate = cv_it.end_date | default: cv_it.date -%}
+  {%- comment -%} next day: +36 h, safe across daylight-saving changes {%- endcomment -%}
+  {%- assign cv_end = cv_lastdate | date: "%s" | plus: 129600 | date: "%Y%m%d" -%}
+{%- endif -%}
