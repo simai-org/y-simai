@@ -6,6 +6,30 @@
     <p>{{ t.people.intro }}</p>
   </div>
 </section>
+<section class="section section-map">
+  <div class="wrap">
+    <link rel="stylesheet" href="{{ '/assets/vendor/leaflet/leaflet.css' | relative_url }}">
+    <div class="map-layout">
+      <div id="people-map" class="people-map" role="region" aria-label="{{ t.people.map_label }}"></div>
+      <ul class="map-legend">
+        {%- for inst in site.data.institutions %}
+        {%- assign inst_n = site.data.members | where: "affiliation", inst.name | size %}
+        {%- if inst_n > 0 %}
+        <li><button type="button" data-place="{{ forloop.index0 }}"><strong>{{ inst.name }}</strong><span class="muted">{{ inst.city }} &middot; {{ inst_n }}</span></button></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </div>
+    <script type="application/json" id="map-data">[
+    {%- for inst in site.data.institutions -%}
+      {%- assign inst_members = site.data.members | where: "affiliation", inst.name | map: "name" -%}
+      {"name": {{ inst.name | jsonify }}, "city": {{ inst.city | jsonify }}, "lat": {{ inst.lat }}, "lon": {{ inst.lon }}, "members": {{ inst_members | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+    ]</script>
+    <script src="{{ '/assets/vendor/leaflet/leaflet.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/map.js' | relative_url }}" defer></script>
+  </div>
+</section>
 <section class="section">
   <div class="wrap">
     {%- for c in chapters %}

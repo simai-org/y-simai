@@ -17,6 +17,7 @@ The website of Y-SIMAI, the Commissione SIMAI Giovani (young researchers' commit
 | Seminars | `_seminars/YYYY-MM-DD-surname.md` | one file per talk; template `templates/seminar.md`; abstract in the body |
 | Events | `_events/YYYY-MM-DD-short-name.md` | one file per event; template `templates/event.md` |
 | Members | `_data/members.yml` | photos in `assets/people/` |
+| Institutions (map on the People page) | `_data/institutions.yml` | `name` must match `affiliation` in `members.yml`; map code in `assets/js/map.js` |
 | Working groups | `_data/working_groups.yml` | names must match `members.yml` exactly |
 | All fixed texts (both languages) | `_data/i18n.yml` | keys `en` and `it` must stay in sync |
 | Page structure | `_includes/pages/*.html` | shared by both languages |
@@ -40,7 +41,7 @@ The website of Y-SIMAI, the Commissione SIMAI Giovani (young researchers' commit
 5. `info` is the link to the official page of the event. Do not use the field name `url` (Jekyll reserves it).
 
 ### Add, change or remove a member
-Edit `_data/members.yml` (keep the list ordered by chapter, then surname) and, if needed, the names in `_data/working_groups.yml`. Put the photo in `assets/people/firstname-lastname.jpg` (square, about 400x400 px, under 200 KB). With no photo the site shows initials. Removing a member means deleting their entry and their name from the working groups, with no note about it anywhere on the site.
+Edit `_data/members.yml` (keep the list ordered by chapter, then surname) and, if needed, the names in `_data/working_groups.yml`. Put the photo in `assets/people/firstname-lastname.jpg` (square, about 400x400 px, under 200 KB). With no photo the site shows initials. If the member's `affiliation` is not yet in `_data/institutions.yml`, add it there with its coordinates (look the institution up on openstreetmap.org; do not guess coordinates), otherwise the member is not on the map. Removing a member means deleting their entry and their name from the working groups, with no note about it anywhere on the site.
 
 ### Change a fixed text
 Edit `_data/i18n.yml` in both `en` and `it`.
@@ -70,5 +71,5 @@ Liquid pitfalls already hit: no `{` or `}` inside Liquid strings; times must be 
 ## Repository rules
 
 - Work on `main` with small commits that say what changed ("Add seminar of 18 Feb 2027 (Rossi)").
-- Do not add build tools, package managers, frameworks or JavaScript libraries. The site must stay buildable by GitHub Pages with no configuration.
+- Do not add build tools, package managers, frameworks or JavaScript libraries. The site must stay buildable by GitHub Pages with no configuration. The one exception is Leaflet 1.9.4 (BSD-2-Clause), copied into `assets/vendor/leaflet/` for the map on the People page; its map tiles come from OpenStreetMap (attribution shown on the map). Do not load scripts from CDNs.
 - Do not rename the page stubs or change permalinks: other sites and calendar subscriptions link to them.

@@ -23,6 +23,7 @@ Same as a seminar, with `templates/event.md` and the folder `_events/` (file nam
 
 - Members: `_data/members.yml`. Photos go in `assets/people/` (square, about 400x400 px); without a photo the site shows initials.
 - Working groups: `_data/working_groups.yml`. Names must be written exactly as in `members.yml`.
+- Map on the People page: one point per university in `_data/institutions.yml`. A member appears on the map when their `affiliation` is written exactly as a `name` there. For a new university, add it with its coordinates (search it on openstreetmap.org, right-click the building, "Show address").
 
 ## Texts of the pages
 

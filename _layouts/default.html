@@ -40,9 +40,12 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div>
-      <strong>Y-SIMAI</strong> &middot; {{ t.full_name }}<br>
-      <span>{{ t.footer_sub }}</span>
+    <div class="footer-brand">
+      <a class="footer-simai" href="https://www.simai.eu/"><img src="{{ '/assets/img/simai_logo.png' | relative_url }}" alt="SIMAI - Società Italiana di Matematica Applicata e Industriale" width="153" height="67"></a>
+      <div>
+        <strong>Y-SIMAI</strong> &middot; {{ t.full_name }}<br>
+        <span>{{ t.footer_sub }}</span>
+      </div>
     </div>
     <div class="footer-links">
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>

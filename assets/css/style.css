@@ -114,6 +114,18 @@ ul.plain li { margin-bottom: .4rem; }
 .person-card { display: flex; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
 .credit { font-size: .75rem; color: var(--muted); }
 
+/* Map on the People page */
+.section-map { padding-bottom: 0; }
+.map-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: stretch; }
+.people-map { height: 520px; border: 1px solid var(--line); border-radius: var(--radius); z-index: 0; }
+.map-legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.map-legend button { width: 100%; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; display: flex; flex-direction: column; }
+.map-legend button:hover { border-color: var(--blue); }
+.map-legend .muted { font-size: .88rem; }
+.map-list { margin: .4rem 0 0; padding-left: 1.1rem; }
+.leaflet-container { font: inherit; }
+.people-map .leaflet-tile-pane { filter: grayscale(1) brightness(1.04) contrast(.92); }
+
 /* Working groups */
 .wg-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 1rem 0 .4rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -121,7 +133,10 @@ ul.plain li { margin-bottom: .4rem; }
 
 /* Footer */
 .site-footer { background: var(--navy); color: #c9d8ea; padding: 28px 0; font-size: .9rem; }
-.footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.footer-brand { display: flex; align-items: center; gap: 18px; }
+.footer-simai { display: block; background: #fff; border-radius: 10px; padding: 8px 12px; line-height: 0; }
+.footer-simai img { width: 153px; height: auto; }
 .site-footer strong { color: #fff; }
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
 .site-footer a { color: #fff; }
@@ -132,6 +147,8 @@ ul.plain li { margin-bottom: .4rem; }
   .hero-logo { max-width: 200px; padding: 16px; }
   .grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .people-grid { grid-template-columns: repeat(4, 1fr); }
+  .map-layout { grid-template-columns: 1fr; }
+  .people-map { height: 380px; }
   .nav-toggle { display: block; }
   .site-nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px 24px 16px; }
   .site-nav.open { display: flex; }

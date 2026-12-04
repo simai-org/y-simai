@@ -1,0 +1,34 @@
+# Universities and institutes of the members, for the map on the People page.
+# `name` must match `affiliation` in members.yml exactly.
+# Coordinates from OpenStreetMap (https://www.openstreetmap.org: search the
+# institution, right-click its main building, "Show address"), 4 decimals are enough.
+
+- name: Università di Genova
+  city: Genova
+  lat: 44.4149
+  lon: 8.9267
+
+- name: Politecnico di Milano
+  city: Milano
+  lat: 45.4787
+  lon: 9.2262
+
+- name: Università di Pavia
+  city: Pavia
+  lat: 45.1869
+  lon: 9.1569
+
+- name: Scuola Superiore Sant'Anna
+  city: Pisa
+  lat: 43.7206
+  lon: 10.4026
+
+- name: Università di Salerno
+  city: Fisciano (Salerno)
+  lat: 40.7720
+  lon: 14.7912
+
+- name: SISSA
+  city: Trieste
+  lat: 45.6797
+  lon: 13.7748

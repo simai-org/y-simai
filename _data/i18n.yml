@@ -75,7 +75,8 @@ en:
     propose: "To propose an event, write to"
   people:
     title: People
-    intro: "The committee members, grouped by SIAM Student Chapter."
+    intro: "The committee members, grouped by SIAM Student Chapter. Click a point on the map to see who is there."
+    map_label: Map of the members' universities
   groups:
     title: Working groups
     intro: "The committee splits its work into five working groups."
@@ -162,7 +163,8 @@ it:
     propose: "Per proporre un evento, scrivi a"
   people:
     title: Persone
-    intro: "I membri della commissione, raggruppati per SIAM Student Chapter."
+    intro: "I membri della commissione, raggruppati per SIAM Student Chapter. Clicca un punto sulla mappa per vedere chi c'è."
+    map_label: Mappa delle università dei membri
   groups:
     title: Gruppi di lavoro
     intro: "La commissione divide il proprio lavoro in cinque gruppi di lavoro."
