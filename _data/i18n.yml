@@ -44,6 +44,8 @@ en:
   coordinators: Coordinators
   members: Members
   photo: Photo
+  roles:
+    president: Y-SIMAI president
   categories:
     seminar: Seminar
     meeting: Meeting
@@ -132,6 +134,8 @@ it:
   coordinators: Coordinatori
   members: Membri
   photo: Foto
+  roles:
+    president: Presidente di Y-SIMAI
   categories:
     seminar: Seminario
     meeting: Incontro

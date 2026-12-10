@@ -40,6 +40,7 @@
         {% include avatar.html member=m %}
         <div>
           <strong>{% if m.website and m.website != "" %}<a href="{{ m.website }}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</strong>
+          {%- if m.role %}<br><span class="person-role">{{ t.roles[m.role] | default: m.role }}</span>{% endif %}
           {%- if m.affiliation and m.affiliation != "" %}<br><span class="muted">{{ m.affiliation }}</span>{% endif %}
           {%- if m.photo_credit %}<br><span class="credit">{{ t.photo }}: {{ m.photo_credit }}</span>{% endif %}
         </div>

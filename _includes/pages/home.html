@@ -67,7 +67,7 @@
     <p class="muted">{{ t.home.people_lead | replace: "%n", site.data.members.size | replace: "%c", chapters.size }}</p>
     <div class="people-grid">
       {%- for m in site.data.members %}
-      <div class="person">{% include avatar.html member=m %}<span class="person-name">{{ m.name }}</span><span class="muted">{{ m.chapter }}</span></div>
+      <div class="person">{% include avatar.html member=m %}<span class="person-name">{{ m.name }}</span>{% if m.role %}<span class="person-role">{{ t.roles[m.role] | default: m.role }}</span>{% endif %}<span class="muted">{{ m.chapter }}</span></div>
       {%- endfor %}
     </div>
   </div>
